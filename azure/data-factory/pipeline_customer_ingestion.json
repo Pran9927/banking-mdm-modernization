@@ -1,0 +1,70 @@
+{
+  "name": "PL_CUSTOMER_MDM_INGESTION",
+  "properties": {
+    "parameters": {
+      "batch_id": {
+        "type": "String"
+      },
+      "source_system": {
+        "type": "String"
+      },
+      "input_path": {
+        "type": "String"
+      }
+    },
+    "activities": [
+      {
+        "name": "Copy_To_Raw_Landing",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60
+        },
+        "typeProperties": {
+          "source": {
+            "type": "DelimitedTextSource"
+          },
+          "sink": {
+            "type": "DelimitedTextSink"
+          }
+        }
+      },
+      {
+        "name": "Run_Customer_Standardization",
+        "type": "ExecutePipeline",
+        "dependsOn": [
+          {
+            "activity": "Copy_To_Raw_Landing",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitOnCompletion": true
+        }
+      },
+      {
+        "name": "Publish_MDM_Batch_Status",
+        "type": "ExecutePipeline",
+        "dependsOn": [
+          {
+            "activity": "Run_Customer_Standardization",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "waitOnCompletion": true
+        }
+      }
+    ],
+    "annotations": [
+      "portfolio-reference",
+      "synthetic-data"
+    ]
+  }
+}
