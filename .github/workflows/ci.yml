@@ -15,8 +15,12 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt
       - name: Run tests
-        run: pytest -q
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: python -m pytest -q
       - name: Execute sample pipeline
+        env:
+          PYTHONPATH: ${{ github.workspace }}
         run: python -m src.pipeline --input sample-data/customer_source.csv --output output
