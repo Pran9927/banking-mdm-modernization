@@ -48,7 +48,7 @@ See [Operational MDM Workflow](documentation/11-operational-mdm-workflow.md) for
 | `src/` | Runnable Python MDM workflow and reference utilities |
 | `tests/` | Unit tests for standardization, matching and workflow behaviour |
 | `sample-data/` | Synthetic portfolio records |
-| `database/` | SQL reference schema |
+| `database/` | SQL Server MDM operational schema, constraints, indexes and validation queries (`002` / `003`) |
 | `informatica/` | Mapping, mapplet, workflow and MDM design specifications |
 | `azure/` | ADF starter orchestration definition |
 | `documentation/` | Project charter, requirements, architecture, mapping, testing, operations and readiness |
