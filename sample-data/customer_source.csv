@@ -1,0 +1,6 @@
+source_system,source_customer_id,full_name,email,phone,date_of_birth,city,state
+CORE,C1001,Jane Doe,jane.doe@example.test,+1-212-555-0101,1985-12-31,New York,NY
+DIGITAL,D7781,JANE  DOE,jane.doe@example.test,2125550101,12/31/1985,New York,NY
+LENDING,L3309,Jane A Doe,jane.a.doe@example.test,212-555-0101,1985-12-31,Brooklyn,NY
+CARDS,C9022,Robert King,robert.king@example.test,6465550199,1979-04-12,Queens,NY
+CORE,C1002,,invalid,555,not-a-date,,
