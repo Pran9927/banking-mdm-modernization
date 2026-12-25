@@ -63,6 +63,10 @@ The current Python candidate comparison is pairwise O(n²), suitable only for a 
 
 Do not commit real customer data, credentials, secrets or confidential employer/client information. Use synthetic data only. Check the source dataset licence before redistributing derived data.
 
+## Local SQL Server integration
+
+The Python MDM workflow can be loaded into a local SQL Server Developer Edition database using the optional ODBC loader. Follow [Local SQL Server Integration](documentation/13-sql-server-local-integration.md). Install the optional dependency with `pip install -r requirements-sqlserver.txt`; the standard Python CI does not require a SQL Server instance.
+
 ## License
 
 MIT. See `LICENSE`.
