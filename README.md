@@ -70,3 +70,8 @@ The Python MDM workflow can be loaded into a local SQL Server Developer Edition 
 ## License
 
 MIT. See `LICENSE`.
+
+
+## Additional portfolio projects
+
+See [Portfolio Labs](portfolio-labs/README.md) for six additional engineering case studies, workflows and generated-output instructions.
