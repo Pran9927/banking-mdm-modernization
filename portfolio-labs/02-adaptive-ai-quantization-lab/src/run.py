@@ -1,7 +1,7 @@
 from pathlib import Path
 import csv, json
 import matplotlib.pyplot as plt
-OUT=Path("output"); OUT.mkdir(exist_ok=True)
+OUT=Path("portfolio-labs/02-adaptive-ai-quantization-lab/output"); OUT.mkdir(exist_ok=True)
 rows=[
  {"precision":"FP32","accuracy":0.941,"latency_ms":42.0,"memory_mb":4096},
  {"precision":"FP16","accuracy":0.939,"latency_ms":27.0,"memory_mb":2048},
