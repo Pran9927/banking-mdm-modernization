@@ -3,7 +3,7 @@ import csv, random, json
 from datetime import date, timedelta
 import matplotlib.pyplot as plt
 
-OUT=Path("output"); OUT.mkdir(exist_ok=True)
+OUT=Path("portfolio-labs/01-llm-token-analytics/output"); OUT.mkdir(exist_ok=True)
 random.seed(42)
 models=["model-a","model-b","model-c"]
 rows=[]
