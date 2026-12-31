@@ -15,3 +15,5 @@ report={"checks":checks,"passed":sum(checks.values()),"total":len(checks),
 plt.figure(figsize=(7,4)); plt.bar(["Passed","Failed"],[report["passed"],report["total"]-report["passed"]]); plt.ylabel("Checks"); plt.title("EKS deployment manifest readiness"); plt.tight_layout(); plt.savefig(out/"readiness_checks.png"); plt.close()
 if not all(checks.values()): raise SystemExit("Manifest readiness checks failed")
 print(json.dumps(report,indent=2))
+
+# Re-run CI after dependency setup update.
