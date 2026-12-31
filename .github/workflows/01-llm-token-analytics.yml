@@ -1,0 +1,32 @@
+name: LLM Token Consumption Analytics & Cost Optimization CI
+on:
+  push:
+    paths:
+      - 'portfolio-labs/01-llm-token-analytics/**'
+      - '.github/workflows/01-llm-token-analytics.yml'
+  pull_request:
+    paths:
+      - 'portfolio-labs/01-llm-token-analytics/**'
+      - '.github/workflows/01-llm-token-analytics.yml'
+  workflow_dispatch:
+jobs:
+  validate-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r portfolio-labs/01-llm-token-analytics/requirements.txt
+      - name: Execute project workflow
+        run: python portfolio-labs/01-llm-token-analytics/src/run.py
+      - name: Upload generated outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 01-llm-token-analytics-outputs
+          path: portfolio-labs/01-llm-token-analytics/output/
+          if-no-files-found: warn
