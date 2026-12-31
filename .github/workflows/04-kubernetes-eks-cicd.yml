@@ -20,7 +20,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          echo 'No extra Python dependencies required'
+          pip install -r portfolio-labs/04-kubernetes-eks-cicd/requirements.txt
       - name: Execute project workflow
         run: python portfolio-labs/04-kubernetes-eks-cicd/src/run.py
       - name: Upload generated outputs
