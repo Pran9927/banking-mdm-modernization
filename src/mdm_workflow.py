@@ -12,10 +12,10 @@ PRECEDENCE={"CORE":1,"CORE_BANKING_SIM":1,"DIGITAL":2,"DIGITAL_BANKING_SIM":2,"L
 
 def read_csv(path):
     with Path(path).open(newline="",encoding="utf-8-sig") as f: return list(csv.DictReader(f))
-def norm_text(v): return re.sub(r"\\s+"," ",re.sub(r"[^A-Za-z0-9 ]"," ",str(v or ""))).strip().upper()
+def norm_text(v): return re.sub(r"\s+"," ",re.sub(r"[^A-Za-z0-9 ]"," ",str(v or ""))).strip().upper()
 def norm_email(v): return str(v or "").strip().lower()
 def norm_phone(v):
-    d=re.sub(r"\\D","",str(v or "")); return d[-10:] if len(d)>=10 else d
+    d=re.sub(r"\D","",str(v or "")); return d[-10:] if len(d)>=10 else d
 
 def standardize(rows):
     accepted,rejects=[],[]
