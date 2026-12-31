@@ -1,1 +1,1 @@
-# No third-party dependencies required
+matplotlib>=3.8,<4
