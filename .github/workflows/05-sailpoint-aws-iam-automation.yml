@@ -1,0 +1,22 @@
+name: SailPoint AWS IAM Governance Lab
+on:
+  push:
+    paths: ['portfolio-labs/05-sailpoint-aws-iam-automation/**','.github/workflows/05-sailpoint-aws-iam-automation.yml']
+  pull_request:
+    paths: ['portfolio-labs/05-sailpoint-aws-iam-automation/**','.github/workflows/05-sailpoint-aws-iam-automation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r portfolio-labs/05-sailpoint-aws-iam-automation/requirements.txt
+      - run: python portfolio-labs/05-sailpoint-aws-iam-automation/src/run.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sailpoint-aws-iam-results
+          path: portfolio-labs/05-sailpoint-aws-iam-automation/output/
