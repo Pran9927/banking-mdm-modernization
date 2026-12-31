@@ -1,0 +1,22 @@
+name: Identity Governance and PAM Lab
+on:
+  push:
+    paths: ['portfolio-labs/06-identity-and-privileged-access/**','.github/workflows/06-identity-and-privileged-access.yml']
+  pull_request:
+    paths: ['portfolio-labs/06-identity-and-privileged-access/**','.github/workflows/06-identity-and-privileged-access.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r portfolio-labs/06-identity-and-privileged-access/requirements.txt
+      - run: python portfolio-labs/06-identity-and-privileged-access/src/run.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: identity-governance-results
+          path: output/
