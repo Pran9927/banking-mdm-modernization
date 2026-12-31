@@ -1,0 +1,32 @@
+name: Adaptive AI Quantization & Inference Benchmark Lab CI
+on:
+  push:
+    paths:
+      - 'portfolio-labs/02-adaptive-ai-quantization-lab/**'
+      - '.github/workflows/02-adaptive-ai-quantization-lab.yml'
+  pull_request:
+    paths:
+      - 'portfolio-labs/02-adaptive-ai-quantization-lab/**'
+      - '.github/workflows/02-adaptive-ai-quantization-lab.yml'
+  workflow_dispatch:
+jobs:
+  validate-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r portfolio-labs/02-adaptive-ai-quantization-lab/requirements.txt
+      - name: Execute project workflow
+        run: python portfolio-labs/02-adaptive-ai-quantization-lab/src/run.py
+      - name: Upload generated outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 02-adaptive-ai-quantization-lab-outputs
+          path: portfolio-labs/02-adaptive-ai-quantization-lab/output/
+          if-no-files-found: warn
